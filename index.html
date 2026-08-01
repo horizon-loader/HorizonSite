@@ -3,381 +3,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Endless Horizon — Инфраструктура и Статистика</title>
+    <title>ENDLESS HORIZON TEAM</title>
     <style>
-        :root {
-            --bg-color: #000000;
-            --surface-color: #121212;
-            --surface-variant: #1e1e1e;
-            --on-surface: #ffffff;
-            --on-surface-variant: #b3b3b3;
-            --border-color: #2c2c2c;
-            --accent-color: #ffffff;
-            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            -webkit-tap-highlight-color: transparent;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--on-surface);
-            font-family: var(--font-stack);
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-            padding: 0;
-            overflow-x: hidden;
+            background-color: #0a0a0a;
+            color: #ededed;
+            line-height: 1.6;
         }
 
-        /* Android UI Container Mockup */
-        .android-container {
-            width: 100%;
-            max-width: 480px;
-            min-height: 100vh;
-            background-color: var(--bg-color);
-            border-left: 1px solid var(--border-color);
-            border-right: 1px solid var(--border-color);
+        /* Навигация */
+        nav {
             display: flex;
-            flex-direction: column;
-            position: relative;
-            padding-bottom: 80px;
-        }
-
-        /* Top Action Bar (Android Style) */
-        .app-bar {
-            height: 64px;
-            background-color: var(--bg-color);
-            display: flex;
+            justify-content: space-between;
             align-items: center;
-            padding: 0 16px;
+            padding: 20px 40px;
+            background: #0a0a0a;
+            border-bottom: 1px solid #222;
             position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid var(--border-color);
         }
 
-        .app-bar .title {
-            font-size: 20px;
-            font-weight: 500;
-            letter-spacing: 0.15px;
-            margin-left: 4px;
-        }
-
-        /* Content Padding */
-        .content {
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        /* Material Card (Monochrome) */
-        .card {
-            background-color: var(--surface-color);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .card-title {
-            font-size: 18px;
-            font-weight: 600;
-            letter-spacing: 0.1px;
-            color: var(--on-surface);
-        }
-
-        .card-text {
-            font-size: 14px;
-            line-height: 1.5;
-            color: var(--on-surface-variant);
-        }
-
-        /* Net Performance Dashboard (Жирный счетчик) */
-        .perf-badge {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--surface-variant);
-            border: 1px dashed var(--on-surface-variant);
-            border-radius: 12px;
-            padding: 20px;
-            margin: 4px 0;
-            text-align: center;
-        }
-
-        .perf-value {
-            font-size: 42px;
+        .logo {
+            font-size: 1.2rem;
             font-weight: 800;
-            color: var(--on-surface);
-            line-height: 1;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* Главный баннер */
+        .hero {
+            padding: 120px 20px 80px;
+            text-align: center;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
             letter-spacing: -1px;
+            color: #fff;
+            margin-bottom: 15px;
         }
 
-        .perf-label {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--on-surface-variant);
-            margin-top: 8px;
+        .hero p {
+            color: #888;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
         }
 
-        /* Android List Item Style */
-        .list-group {
-            display: flex;
-            flex-direction: column;
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            background-color: var(--surface-color);
-            overflow: hidden;
-        }
-
-        .list-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px;
-            border-bottom: 1px solid var(--border-color);
-            text-decoration: none;
-            color: inherit;
-            transition: background-color 0.2s ease;
-        }
-
-        .list-item:last-child {
-            border-bottom: none;
-        }
-
-        .list-item:active {
-            background-color: var(--surface-variant);
-        }
-
-        .list-item-content {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            flex: 1;
-        }
-
-        .list-item-title {
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--on-surface);
-        }
-
-        .list-item-subtitle {
-            font-size: 13px;
-            color: var(--on-surface-variant);
-        }
-
-        /* Android Native Checkbox Implementation */
-        .checkbox-container {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            cursor: pointer;
-            user-select: none;
-            width: 24px;
-            height: 24px;
-        }
-
-        .checkbox-container input {
-            position: absolute;
-            opacity: 0;
-            cursor: pointer;
-            height: 0;
-            width: 0;
-        }
-
-        .checkmark {
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 20px;
-            width: 20px;
-            background-color: transparent;
-            border: 2px solid var(--on-surface-variant);
+        .btn {
+            display: inline-block;
+            background: #fff;
+            color: #000;
+            padding: 12px 28px;
             border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .checkbox-container input:checked ~ .checkmark {
-            background-color: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-
-        .checkbox-container .checkmark:after {
-            content: "";
-            position: absolute;
-            display: none;
-            left: 6px;
-            top: 2px;
-            width: 5px;
-            height: 10px;
-            border: solid var(--bg-color);
-            border-width: 0 2px 2px 0;
-            transform: rotate(45deg);
-        }
-
-        .checkbox-container input:checked ~ .checkmark:after {
-            display: block;
-        }
-
-        /* Android Button Style */
-        .btn-primary {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--accent-color);
-            color: var(--bg-color);
-            border: none;
-            border-radius: 24px;
-            height: 48px;
-            padding: 0 24px;
-            font-size: 14px;
-            font-weight: 600;
             text-decoration: none;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-            transition: opacity 0.2s ease;
-            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s, color 0.2s;
         }
 
-        .btn-primary:active {
-            opacity: 0.8;
+        .btn:hover {
+            background: #ccc;
         }
 
-        .divider {
-            height: 1px;
-            background-color: var(--border-color);
-            margin: 8px 0;
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #333;
+            margin-left: 10px;
         }
 
-        /* Footer Copyright */
-        .footer {
-            text-align: center;
-            font-size: 11px;
-            color: var(--on-surface-variant);
-            padding: 24px 0;
-            margin-top: auto;
-            letter-spacing: 0.5px;
+        .btn-outline:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Контентные секции */
+        .container {
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* Карточки в монохроме */
+        .card {
+            background: #111;
+            padding: 30px;
+            border-radius: 6px;
+            border: 1px solid #222;
+            transition: border-color 0.2s;
+        }
+
+        .card:hover {
+            border-color: #555;
+        }
+
+        .card h3 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #777;
+            font-size: 0.95rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #222;
+            color: #aaa;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-bottom: 15px;
             text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Подвал */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid #1a1a1a;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav { padding: 20px; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <div class="android-container">
-        <!-- App Bar -->
-        <header class="app-bar">
-            <div class="title">Endless Horizon</div>
-        </header>
+    <nav>
+        <div class="logo">Endless Horizon</div>
+        <div class="nav-links">
+            <a href="#services">Услуги</a>
+            <a href="#projects">Проекты</a>
+            <a href="#contacts">Контакты</a>
+        </div>
+    </nav>
 
-        <!-- Main Content -->
-        <main class="content">
-            
-            <!-- Hero / Bio Card -->
+    <section class="hero">
+        <h1>ENDLESS HORIZON TEAM</h1>
+        <p>Разработка, техническая инфраструктура и комплексные решения для программных продуктов.</p>
+        <a href="https://t.me/EndlessHorizonTeam" class="btn" target="_blank">Связаться с нами</a>
+        <a href="#projects" class="btn btn-outline">Проекты</a>
+    </section>
+
+    <div class="container" id="services">
+        <h2 class="section-title">Сервисы & Направления</h2>
+        <div class="grid">
             <div class="card">
-                <div class="card-title">О проекте (Bio)</div>
-                <div class="card-text">
-                    <strong>Endless Horizon</strong> — независимая команда разработчиков, специализирующаяся на исследовании сетевой безопасности, проектировании легковесных HTML/JS утилит и автоматизации сложных игровых механик. 
-                </div>
-                <div class="card-text">
-                    Мы создаем автономные решения, оптимизируем CFrame-алгоритмы, разрабатываем защищенные лоадеры и проводим комплексные стресс-тесты Layer 7 инфраструктуры для выявления критических уязвимостей.
-                </div>
-                <a href="https://t.me/ENDLESSHORIZONTEAM" class="btn-primary" target="_blank">Перейти в Telegram-канал</a>
+                <span class="tag">Dev</span>
+                <h3>Разработка UI & ПО</h3>
+                <p>Проектирование и написание функциональных интерфейсов, веб-панелей управления и скриптов.</p>
             </div>
-
-            <!-- Ботнет Мощность (Счетчик Гбит/с) -->
             <div class="card">
-                <div class="card-title">Текущая мощность сети</div>
-                <div class="card-text">Суммарный потенциал контролируемой добровольной распределенной сети (Hivemind) при проведении стресс-тестов:</div>
-                
-                <div class="perf-badge">
-                    <!-- Замени число 35 на реальный пиковый показатель твоего ботнета после тестов -->
-                    <div class="perf-value">35.4 Gbps</div>
-                    <div class="perf-label">Максимальная пропускная способность</div>
-                </div>
-
-                <div class="card-text" style="font-size: 12px; text-align: center;">
-                    * Метрика зафиксирована при Layer 4 UDP/TCP флуде на приватных тестовых стендах.
-                </div>
+                <span class="tag">Backend</span>
+                <h3>Инфраструктура</h3>
+                <p>Настройка серверов, защищенных баз данных, управление HWID-привязками и лицензированием.</p>
             </div>
-
-            <!-- Направления разработки с Android Checkboxes -->
             <div class="card">
-                <div class="card-title">Архитектура и Модули</div>
-                <div class="list-group">
-                    <div class="list-item">
-                        <div class="list-item-content">
-                            <span class="list-item-title">Luau Automation & Bypass</span>
-                            <span class="list-item-subtitle">Автономные in-game скрипты и хуки</span>
-                        </div>
-                        <label class="checkbox-container">
-                            <input type="checkbox" checked disabled>
-                            <span class="checkmark"></span>
-                        </label>
-                    </div>
-
-                    <div class="list-item">
-                        <div class="list-item-content">
-                            <span class="list-item-title">Layer 7 URL Flood</span>
-                            <span class="list-item-subtitle">Имитация браузерных сессий с обходом WAF</span>
-                        </div>
-                        <label class="checkbox-container">
-                            <input type="checkbox" checked disabled>
-                            <span class="checkmark"></span>
-                        </label>
-                    </div>
-
-                    <div class="list-item">
-                        <div class="list-item-content">
-                            <span class="list-item-title">Distributed Headless Botnet</span>
-                            <span class="list-item-subtitle">Синхронное управление пулом аккаунтов</span>
-                        </div>
-                        <label class="checkbox-container">
-                            <input type="checkbox" checked disabled>
-                            <span class="checkmark"></span>
-                        </label>
-                    </div>
-                </div>
+                <span class="tag">Security</span>
+                <h3>Технический аудит</h3>
+                <p>Защита архитектуры, выявление уязвимостей, оптимизация и безопасность данных.</p>
             </div>
-
-            <!-- Авторские права (DMCA) -->
-            <div class="card">
-                <div class="card-title">Защита авторских прав</div>
-                <div class="card-text" style="font-size: 13px; border-left: 2px solid var(--accent-color); padding-left: 8px;">
-                    Весь исходный код, уникальные интерфейсы и публикации бренда <strong>Endless Horizon</strong> защищены законом об авторском праве. В случае обнаружения нелегального копирования без указания ссылки на первоисточник, мы без предупреждения отправляем официальные DMCA-жалобы (`dmca@telegram.org`) для полной блокировки каналов нарушителей.
-                </div>
-            </div>
-
-            <!-- Быстрые ссылки -->
-            <div class="list-group">
-                <a href="https://t.me/ENDLESSHORIZONTEAM" class="list-item" target="_blank">
-                    <div class="list-item-content">
-                        <span class="list-item-title">Связь / Новостной хаб</span>
-                        <span class="list-item-subtitle">t.me/ENDLESSHORIZONTEAM</span>
-                    </div>
-                    <span style="color: var(--on-surface-variant); font-size: 18px;">&rarr;</span>
-                </a>
-            </div>
-
-            <!-- Подвал -->
-            <footer class="footer">
-                &copy; 2026 Endless Horizon. All rights reserved.
-            </footer>
-
-        </main>
+        </div>
     </div>
 
+    <div class="container" id="projects">
+        <h2 class="section-title">Партнерства и Проекты</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="tag">Technical Service</span>
+                <h3>Bolt Menu</h3>
+                <p>Предоставление технического обслуживания, оптимизация и сопровождение инфраструктуры проекта.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="contacts" style="text-align: center;">
+        <h2 class="section-title">Связаться с нами</h2>
+        <p style="color: #777; margin-bottom: 30px;">Готовы к обсуждению технических задач и сотрудничеству.</p>
+        <a href="https://t.me/EndlessHorizonTeam" class="btn" target="_blank">Telegram Канал</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ENDLESS HORIZON TEAM. All rights reserved.</p>
+    </footer>
+
 </body>
-</html>
+            </html>
